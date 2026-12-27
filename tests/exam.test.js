@@ -203,11 +203,23 @@ test('recordAnswer y progressStats acumulan el progreso', () => {
   assert.equal(progressStats(bank, {}).accuracy, null);
 });
 
-test('el banco de demostración es válido y usa todos los tipos', async () => {
-  const raw = JSON.parse(await readFile(new URL('../exams/demo.json', import.meta.url), 'utf8'));
-  const demo = validateBank(raw);
-  assert.equal(demo.questions.length, 13);
-  assert.deepEqual([...new Set(demo.questions.map((x) => x.type))].sort(), ['match', 'multiple', 'order', 'single', 'yesno']);
+test('el banco de ejemplo es válido y usa todos los tipos', async () => {
+  const raw = JSON.parse(await readFile(new URL('../docs/ejemplo-banco.json', import.meta.url), 'utf8'));
+  const example = validateBank(raw);
+  assert.equal(example.questions.length, 13);
+  assert.deepEqual([...new Set(example.questions.map((x) => x.type))].sort(), ['match', 'multiple', 'order', 'single', 'yesno']);
+});
+
+test('los bancos incluidos en exams/ son válidos y tienen ids distintos', async () => {
+  const files = JSON.parse(await readFile(new URL('../exams/index.json', import.meta.url), 'utf8'));
+  assert.ok(files.length > 0);
+  const ids = [];
+  for (const file of files) {
+    const bank = validateBank(JSON.parse(await readFile(new URL(`../exams/${file}`, import.meta.url), 'utf8')));
+    assert.ok(bank.questions.length > 0, file);
+    ids.push(bank.id);
+  }
+  assert.equal(new Set(ids).size, ids.length);
 });
 
 test('original: valida y aplica el texto en el idioma original sin cambiar la corrección', () => {

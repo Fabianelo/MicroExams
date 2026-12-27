@@ -1,7 +1,7 @@
 {
-  "id": "demo",
-  "title": "Demo · Fundamentos de Azure",
-  "description": "Banco de ejemplo con preguntas propias para probar todos los tipos de pregunta. Sustitúyelo por tus bancos.",
+  "id": "ejemplo",
+  "title": "Ejemplo · Fundamentos de Azure",
+  "description": "Banco de ejemplo con preguntas propias que muestra todos los tipos de pregunta. No está incluido en la app.",
   "passPercent": 70,
   "caseStudies": [
     {
@@ -12,26 +12,36 @@
   ],
   "questions": [
     {
-      "id": "demo-01",
+      "id": "ej-01",
       "type": "single",
       "topic": "Conceptos de nube",
       "text": "Una empresa utiliza servicios que un proveedor ofrece a través de Internet y cuya infraestructura comparte con otras organizaciones.\n\n¿Qué modelo de nube está utilizando?",
-      "options": ["Nube pública", "Nube privada", "Nube híbrida", "Centro de datos local"],
+      "options": [
+        "Nube pública",
+        "Nube privada",
+        "Nube híbrida",
+        "Centro de datos local"
+      ],
       "answer": "A",
       "explanation": "En la nube pública el proveedor es propietario de la infraestructura y la ofrece por Internet a múltiples clientes que la comparten.",
       "reference": "https://learn.microsoft.com/training/modules/describe-cloud-compute/"
     },
     {
-      "id": "demo-02",
+      "id": "ej-02",
       "type": "single",
       "topic": "Conceptos de nube",
       "text": "Tu empresa deja de comprar servidores y pasa a pagar cada mes solo por los recursos de Azure que consume.\n\n¿Qué tipo de gasto describe este modelo?",
-      "options": ["Gasto de capital (CapEx)", "Gasto operativo (OpEx)", "Coste hundido", "Amortización"],
+      "options": [
+        "Gasto de capital (CapEx)",
+        "Gasto operativo (OpEx)",
+        "Coste hundido",
+        "Amortización"
+      ],
       "answer": "B",
       "explanation": "El modelo de pago por consumo es un gasto operativo (OpEx): no hay inversión inicial en infraestructura y se paga según el uso."
     },
     {
-      "id": "demo-03",
+      "id": "ej-03",
       "type": "multiple",
       "topic": "Conceptos de nube",
       "text": "¿Qué dos características son ventajas de la informática en la nube?",
@@ -41,56 +51,96 @@
         "Necesidad de comprar el hardware por adelantado",
         "Control físico directo de los servidores"
       ],
-      "answer": ["A", "B"],
+      "answer": [
+        "A",
+        "B"
+      ],
       "explanation": "La elasticidad y la alta disponibilidad son ventajas de la nube. Comprar hardware por adelantado y controlar físicamente los servidores son rasgos de un centro de datos propio."
     },
     {
-      "id": "demo-04",
+      "id": "ej-04",
       "type": "yesno",
       "topic": "Arquitectura de Azure",
       "text": "Indica si cada una de las siguientes afirmaciones es correcta.",
       "statements": [
-        { "text": "Una región de Azure contiene uno o varios centros de datos.", "answer": true },
-        { "text": "Las zonas de disponibilidad son ubicaciones físicamente separadas dentro de una misma región.", "answer": true },
-        { "text": "Todas las regiones de Azure admiten zonas de disponibilidad.", "answer": false }
+        {
+          "text": "Una región de Azure contiene uno o varios centros de datos.",
+          "answer": true
+        },
+        {
+          "text": "Las zonas de disponibilidad son ubicaciones físicamente separadas dentro de una misma región.",
+          "answer": true
+        },
+        {
+          "text": "Todas las regiones de Azure admiten zonas de disponibilidad.",
+          "answer": false
+        }
       ],
       "explanation": "Una región agrupa uno o más centros de datos. Las zonas de disponibilidad son ubicaciones separadas dentro de una región, pero no todas las regiones las admiten.",
       "reference": "https://learn.microsoft.com/azure/reliability/availability-zones-overview"
     },
     {
-      "id": "demo-05",
+      "id": "ej-05",
       "type": "match",
       "topic": "Conceptos de nube",
       "text": "Relaciona cada servicio con su modelo de servicio en la nube.",
-      "options": ["IaaS", "PaaS", "SaaS"],
+      "options": [
+        "IaaS",
+        "PaaS",
+        "SaaS"
+      ],
       "items": [
-        { "text": "Azure Virtual Machines", "answer": "A" },
-        { "text": "Azure App Service", "answer": "B" },
-        { "text": "Microsoft 365", "answer": "C" }
+        {
+          "text": "Azure Virtual Machines",
+          "answer": "A"
+        },
+        {
+          "text": "Azure App Service",
+          "answer": "B"
+        },
+        {
+          "text": "Microsoft 365",
+          "answer": "C"
+        }
       ],
       "explanation": "Las máquinas virtuales son infraestructura como servicio (IaaS), App Service es una plataforma como servicio (PaaS) y Microsoft 365 es software como servicio (SaaS)."
     },
     {
-      "id": "demo-06",
+      "id": "ej-06",
       "type": "order",
       "topic": "Arquitectura de Azure",
       "text": "Ordena los niveles de la jerarquía de organización de Azure, del ámbito más amplio al más concreto.",
-      "items": ["Recurso", "Suscripción", "Grupo de administración", "Grupo de recursos"],
-      "answer": [2, 1, 3, 0],
+      "items": [
+        "Recurso",
+        "Suscripción",
+        "Grupo de administración",
+        "Grupo de recursos"
+      ],
+      "answer": [
+        2,
+        1,
+        3,
+        0
+      ],
       "explanation": "La jerarquía es: grupo de administración, suscripción, grupo de recursos y recurso.",
       "reference": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-setup-guide/organize-resources"
     },
     {
-      "id": "demo-07",
+      "id": "ej-07",
       "type": "single",
       "topic": "Servicios de Azure",
       "text": "Necesitas almacenar millones de imágenes y vídeos que suben los usuarios de una aplicación.\n\n¿Qué servicio de Azure Storage deberías usar?",
-      "options": ["Azure Blob Storage", "Azure Queue Storage", "Azure Table Storage", "Azure Files"],
+      "options": [
+        "Azure Blob Storage",
+        "Azure Queue Storage",
+        "Azure Table Storage",
+        "Azure Files"
+      ],
       "answer": "A",
       "explanation": "Blob Storage está pensado para grandes cantidades de datos no estructurados, como imágenes, vídeos o copias de seguridad."
     },
     {
-      "id": "demo-08",
+      "id": "ej-08",
       "type": "single",
       "topic": "Servicios de Azure",
       "text": "¿Qué comando de la CLI de Azure crea un grupo de recursos?",
@@ -105,7 +155,7 @@
       "reference": "https://learn.microsoft.com/cli/azure/group"
     },
     {
-      "id": "demo-09",
+      "id": "ej-09",
       "type": "multiple",
       "topic": "Administración y gobernanza",
       "text": "Antes de migrar a Azure quieres estimar los costes.\n\n¿Qué dos herramientas están diseñadas para ello?",
@@ -115,51 +165,86 @@
         "Azure Service Health",
         "Azure Resource Graph"
       ],
-      "answer": ["A", "B"],
+      "answer": [
+        "A",
+        "B"
+      ],
       "explanation": "La calculadora de precios estima el coste de los servicios que piensas desplegar y la calculadora de TCO compara ese coste con el de tu infraestructura local."
     },
     {
-      "id": "demo-10",
+      "id": "ej-10",
       "type": "match",
       "topic": "Administración y gobernanza",
       "text": "Selecciona la característica de Azure que cubre cada necesidad.",
-      "options": ["Azure Policy", "Bloqueos de recursos", "Etiquetas"],
+      "options": [
+        "Azure Policy",
+        "Bloqueos de recursos",
+        "Etiquetas"
+      ],
       "items": [
-        { "text": "Impedir que se creen recursos fuera de las regiones permitidas.", "answer": "A" },
-        { "text": "Evitar que se elimine por accidente una base de datos de producción.", "answer": "B" },
-        { "text": "Clasificar los recursos por departamento para repartir los costes.", "answer": "C" }
+        {
+          "text": "Impedir que se creen recursos fuera de las regiones permitidas.",
+          "answer": "A"
+        },
+        {
+          "text": "Evitar que se elimine por accidente una base de datos de producción.",
+          "answer": "B"
+        },
+        {
+          "text": "Clasificar los recursos por departamento para repartir los costes.",
+          "answer": "C"
+        }
       ],
       "explanation": "Azure Policy aplica reglas sobre los recursos, los bloqueos impiden eliminaciones o cambios accidentales y las etiquetas añaden metadatos para organizar los recursos y sus costes."
     },
     {
-      "id": "demo-11",
+      "id": "ej-11",
       "type": "single",
       "topic": "Identidad y seguridad",
       "text": "¿Qué servicio de Microsoft proporciona administración de identidades y acceso en la nube?",
-      "options": ["Microsoft Entra ID", "Azure Key Vault", "Azure Firewall", "Microsoft Defender for Cloud"],
+      "options": [
+        "Microsoft Entra ID",
+        "Azure Key Vault",
+        "Azure Firewall",
+        "Microsoft Defender for Cloud"
+      ],
       "answer": "A",
       "explanation": "Microsoft Entra ID (antes Azure Active Directory) es el servicio de administración de identidades y acceso basado en la nube."
     },
     {
-      "id": "demo-12",
+      "id": "ej-12",
       "type": "single",
       "topic": "Conceptos de nube",
       "caseStudy": "norte",
       "text": "¿Qué modelo de servicio en la nube cumple los requisitos de Norte Logística para alojar la web de seguimiento?",
-      "options": ["Infraestructura como servicio (IaaS)", "Plataforma como servicio (PaaS)", "Servidores propios con más memoria", "Coubicación en un centro de datos externo"],
+      "options": [
+        "Infraestructura como servicio (IaaS)",
+        "Plataforma como servicio (PaaS)",
+        "Servidores propios con más memoria",
+        "Coubicación en un centro de datos externo"
+      ],
       "answer": "B",
       "explanation": "Con PaaS (por ejemplo, Azure App Service) el proveedor administra y parchea el sistema operativo y la plataforma permite escalar automáticamente."
     },
     {
-      "id": "demo-13",
+      "id": "ej-13",
       "type": "yesno",
       "topic": "Conceptos de nube",
       "caseStudy": "norte",
       "text": "Indica si cada afirmación es correcta para el caso de Norte Logística.",
       "statements": [
-        { "text": "Aumentar y reducir automáticamente las instancias según el tráfico es un ejemplo de elasticidad.", "answer": true },
-        { "text": "Desplegar la web en dos regiones mejora la resiliencia ante la caída de una región.", "answer": true },
-        { "text": "Con un servicio PaaS, el equipo de TI sigue siendo responsable de parchear el sistema operativo.", "answer": false }
+        {
+          "text": "Aumentar y reducir automáticamente las instancias según el tráfico es un ejemplo de elasticidad.",
+          "answer": true
+        },
+        {
+          "text": "Desplegar la web en dos regiones mejora la resiliencia ante la caída de una región.",
+          "answer": true
+        },
+        {
+          "text": "Con un servicio PaaS, el equipo de TI sigue siendo responsable de parchear el sistema operativo.",
+          "answer": false
+        }
       ],
       "explanation": "La elasticidad ajusta los recursos a la demanda, el despliegue en varias regiones protege frente a un fallo regional y, en PaaS, el sistema operativo lo mantiene el proveedor."
     }

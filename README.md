@@ -26,6 +26,10 @@ npm test           # pruebas de la lógica de preguntas
 
 Para instalarla en el móvil como aplicación hace falta servirla por HTTPS (ver [Publicación](#publicación)). Con `start:lan` se puede usar desde el navegador del móvil, pero sin instalación ni modo sin conexión.
 
+## Bancos incluidos
+
+- **Permiso A2 · Normativa de motocicletas** ([exams/permiso-a2.json](exams/permiso-a2.json)): preguntas propias, no oficiales de la DGT, redactadas a partir del texto consolidado del BOE (Reglamento General de Conductores, Reglamento General de Circulación y Ley sobre Tráfico). Cada pregunta enlaza al artículo en el que se basa. La normativa cambia: conviene revisarlas cuando se modifiquen esas normas.
+
 ## Añadir preguntas
 
 Hay dos formas de cargar un banco de preguntas:
@@ -139,7 +143,7 @@ Cada pregunta puede llevar en `original` sus textos en otro idioma. Cuando un ba
 
 `original` admite `text`, `images` y, según el tipo, `options`, `statements` (lista de textos) o `items` (lista de textos, o de objetos `{ "text", "options" }` en las de emparejar). Las listas deben tener los mismos elementos y en el mismo orden que la pregunta. Lo que no se indique se muestra en el idioma principal. Los casos de estudio admiten `original` con `title` y `content`. `language` y `originalLanguage` son las etiquetas del conmutador (`es` y `en` por defecto).
 
-[exams/demo.json](exams/demo.json) contiene un ejemplo completo con todos los tipos. Al importar un archivo no válido, la app indica qué pregunta falla y por qué.
+[docs/ejemplo-banco.json](docs/ejemplo-banco.json) contiene un ejemplo completo con todos los tipos; no forma parte de la app. Al importar un archivo no válido, la app indica qué pregunta falla y por qué.
 
 ### Convertir un examen desde PDF
 
@@ -178,6 +182,7 @@ js/question.js        Controles de respuesta para cada tipo de pregunta
 js/views/             Pantallas: inicio, configuración, test y resultados
 sw.js                 Service worker (uso sin conexión)
 exams/                Bancos incluidos en la app
+docs/                 Banco de ejemplo con todos los tipos de pregunta
 tools/                Servidor de desarrollo, generador de iconos y conversor de PDF
 tests/                Pruebas de js/exam.js
 ```

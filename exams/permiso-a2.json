@@ -1,0 +1,669 @@
+{
+  "id": "permiso-a2",
+  "title": "Permiso A2 · Normativa de motocicletas",
+  "description": "Preguntas propias, no oficiales de la DGT, redactadas a partir de la normativa vigente consultada en el BOE el 27/12/2026. Cubren la normativa; no incluyen señales, técnica de conducción ni mecánica.",
+  "language": "es",
+  "passPercent": 90,
+  "questions": [
+    {
+      "id": "a2-001",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "¿Cuál es la edad mínima para obtener el permiso de la clase A2?",
+      "options": ["16 años cumplidos", "18 años cumplidos", "20 años cumplidos", "21 años cumplidos"],
+      "answer": "B",
+      "explanation": "El artículo 4.2 del Reglamento General de Conductores fija en 18 años cumplidos la edad para obtener el permiso A2. Los 16 años corresponden al A1 y los 20 al A.",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a4"
+    },
+    {
+      "id": "a2-002",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "¿Cuál es la potencia máxima de las motocicletas que autoriza a conducir el permiso A2?",
+      "options": ["11 kW", "15 kW", "35 kW", "70 kW"],
+      "answer": "C",
+      "explanation": "El permiso A2 autoriza a conducir motocicletas con una potencia máxima de 35 kW (artículo 4.2 del Reglamento General de Conductores). Los 11 kW son el límite del A1.",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a4"
+    },
+    {
+      "id": "a2-003",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "Además del límite de potencia, ¿qué relación potencia/peso máxima deben tener las motocicletas del permiso A2?",
+      "options": ["0,1 kW/kg", "0,2 kW/kg", "0,35 kW/kg", "No hay límite de relación potencia/peso"],
+      "answer": "B",
+      "explanation": "Las motocicletas del A2 no pueden superar una relación potencia/peso de 0,2 kW/kg (artículo 4.2 del Reglamento General de Conductores). El límite de 0,1 kW/kg es el del permiso A1.",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a4"
+    },
+    {
+      "id": "a2-004",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "Una motocicleta está limitada a 35 kW, pero deriva de un modelo que de origen tiene 80 kW.\n\n¿Puede conducirse con el permiso A2?",
+      "options": [
+        "Sí, porque no supera los 35 kW",
+        "Sí, siempre que su relación potencia/peso no supere 0,2 kW/kg",
+        "No, porque deriva de un vehículo con más del doble de su potencia",
+        "No, porque el A2 solo autoriza motocicletas de hasta 125 cm³"
+      ],
+      "answer": "C",
+      "explanation": "El A2 exige que la motocicleta no derive de un vehículo con más del doble de su potencia. Una moto limitada a 35 kW solo puede proceder de un modelo de hasta 70 kW (artículo 4.2 del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a4"
+    },
+    {
+      "id": "a2-005",
+      "type": "match",
+      "topic": "Permiso y examen",
+      "text": "Relaciona cada clase de permiso con la edad mínima para obtenerlo.",
+      "options": ["15 años", "16 años", "18 años", "20 años"],
+      "items": [
+        { "text": "Permiso AM", "answer": "A" },
+        { "text": "Permiso A1", "answer": "B" },
+        { "text": "Permiso A2", "answer": "C" },
+        { "text": "Permiso A", "answer": "D" }
+      ],
+      "explanation": "El artículo 4.2 del Reglamento General de Conductores establece 15 años para el AM, 16 para el A1, 18 para el A2 y 20 para el A.",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a4"
+    },
+    {
+      "id": "a2-006",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "¿Qué características máximas tienen las motocicletas que autoriza a conducir el permiso A1?",
+      "options": [
+        "125 cm³, 11 kW y 0,1 kW/kg",
+        "125 cm³, 15 kW y 0,2 kW/kg",
+        "250 cm³, 11 kW y 0,1 kW/kg",
+        "250 cm³, 35 kW y 0,2 kW/kg"
+      ],
+      "answer": "A",
+      "explanation": "El A1 autoriza motocicletas con una cilindrada máxima de 125 cm³, una potencia máxima de 11 kW y una relación potencia/peso máxima de 0,1 kW/kg (artículo 4.2 del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a4"
+    },
+    {
+      "id": "a2-007",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "La obtención del permiso de la clase A2 implica la concesión de otro permiso. ¿Cuál?",
+      "options": ["El de la clase A", "El de la clase A1", "El de la clase B", "Ninguno"],
+      "answer": "B",
+      "explanation": "Según el artículo 5.2 del Reglamento General de Conductores, obtener el A2 implica la concesión del A1, y obtener el A1 implica la del AM.",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a5"
+    },
+    {
+      "id": "a2-008",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "¿Qué se exige, respecto al permiso A2, para poder obtener el permiso de la clase A?",
+      "options": [
+        "Ser titular del A2 en vigor con, al menos, dos años de antigüedad",
+        "Ser titular del A2 en vigor con, al menos, un año de antigüedad",
+        "Haber tenido el A2 en algún momento, aunque no esté en vigor",
+        "Nada: el A puede obtenerse directamente a partir de los 18 años"
+      ],
+      "answer": "A",
+      "explanation": "El permiso A solo puede expedirse a titulares de un A2 en vigor con al menos dos años de antigüedad, que además deben superar una formación (artículo 5, apartados 1 y 4, del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a5"
+    },
+    {
+      "id": "a2-009",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "Un conductor de 30 años obtiene el permiso A2. ¿Cuál es su período de vigencia?",
+      "options": ["Tres años", "Cinco años", "Diez años", "Quince años"],
+      "answer": "C",
+      "explanation": "Los permisos de las clases de motocicletas tienen una vigencia de diez años mientras su titular no cumpla los sesenta y cinco años (artículo 12.2 del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a12"
+    },
+    {
+      "id": "a2-010",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "A partir de los sesenta y cinco años, ¿cada cuánto tiempo debe renovarse el permiso A2?",
+      "options": ["Cada dos años", "Cada tres años", "Cada cinco años", "Cada diez años"],
+      "answer": "C",
+      "explanation": "A partir de los sesenta y cinco años la vigencia del permiso pasa de diez a cinco años (artículo 12.2 del Reglamento General de Conductores). Los tres años se aplican a los permisos de camión y autobús.",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a12"
+    },
+    {
+      "id": "a2-011",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "Eres titular del permiso A1 y solicitas el A2. ¿De qué prueba estás exento?",
+      "options": [
+        "De la prueba de control de conocimientos específicos",
+        "De la prueba en circuito cerrado",
+        "De la prueba de circulación en vías abiertas al tráfico",
+        "De todas las pruebas"
+      ],
+      "answer": "A",
+      "explanation": "Quienes solicitan el A2 siendo titulares del A1 están exentos de la prueba de control de conocimientos específicos (artículo 54.2 del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a54"
+    },
+    {
+      "id": "a2-012",
+      "type": "order",
+      "topic": "Permiso y examen",
+      "text": "Las pruebas para obtener el permiso son eliminatorias. Ordénalas tal como deben superarse.",
+      "items": [
+        "Circulación en vías abiertas al tráfico general",
+        "Control de conocimientos",
+        "Aptitudes y comportamientos en circuito cerrado"
+      ],
+      "answer": [1, 2, 0],
+      "explanation": "Quien no supera la prueba de conocimientos no puede realizar la de circuito cerrado, y quien no supera esta no puede realizar la de circulación (artículo 53.1 del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a53"
+    },
+    {
+      "id": "a2-013",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "Has sido declarado apto en una de las pruebas del permiso. ¿Durante cuánto tiempo conserva su validez esa prueba?",
+      "options": ["Seis meses", "Un año", "Dos años", "Indefinidamente"],
+      "answer": "C",
+      "explanation": "La declaración de aptitud en una prueba tiene una vigencia de dos años desde el día siguiente a aquel en que se obtuvo; si en ese plazo se supera la prueba siguiente, el plazo vuelve a contarse (artículo 53.1 del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a53"
+    },
+    {
+      "id": "a2-014",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "En las pruebas de control de conocimientos, ¿cuántos errores se admiten como máximo para ser declarado apto?",
+      "options": [
+        "El 10 % del total de preguntas",
+        "El 20 % del total de preguntas",
+        "Cinco errores, sea cual sea el número de preguntas",
+        "Ninguno"
+      ],
+      "answer": "A",
+      "explanation": "Los errores no pueden superar el 10 % del total de preguntas formuladas; si el resultado es decimal se aplica el entero inmediato superior (anexo VI, B, 3 del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#anvi"
+    },
+    {
+      "id": "a2-015",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "¿De cuánto tiempo se dispone en las pruebas de control de conocimientos?",
+      "options": ["30 segundos por pregunta", "1 minuto por pregunta", "2 minutos por pregunta", "No hay límite de tiempo"],
+      "answer": "B",
+      "explanation": "El tiempo destinado a las pruebas de control de conocimientos es de 1 minuto por pregunta (anexo VI, B, 2 del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#anvi"
+    },
+    {
+      "id": "a2-016",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "¿Cuántas preguntas puede tener cada prueba de control de conocimientos específicos?",
+      "options": ["Entre 10 y 20", "Entre 16 y 30", "Entre 30 y 50", "Siempre 40"],
+      "answer": "B",
+      "explanation": "Cada prueba de conocimientos específicos tiene un mínimo de 16 preguntas y un máximo de 30. La prueba común tiene entre 30 y 50 (anexo VI, B, 1 del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#anvi"
+    },
+    {
+      "id": "a2-017",
+      "type": "single",
+      "topic": "Permiso y examen",
+      "text": "Como aspirante al permiso A2, ¿cuándo puedes iniciar la formación práctica en vías abiertas al tráfico general?",
+      "options": [
+        "Desde el primer día de clase",
+        "Una vez superada la prueba en circuito cerrado",
+        "Solo después de obtener el permiso",
+        "Cuando lo decida el profesor, sin más requisitos"
+      ],
+      "answer": "B",
+      "explanation": "Los aspirantes a los permisos A1 y A2 pueden iniciar la formación práctica en vías abiertas al tráfico una vez superada la prueba en circuito cerrado (artículo 55.4 del Reglamento General de Conductores).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-9481#a55"
+    },
+    {
+      "id": "a2-018",
+      "type": "single",
+      "topic": "Equipo de protección",
+      "text": "¿En qué vías están obligados a usar casco de protección el conductor y el pasajero de una motocicleta?",
+      "options": [
+        "Solo en vías interurbanas",
+        "Solo en autopistas y autovías",
+        "En todo tipo de vías",
+        "Solo en vías urbanas cuando se superen los 50 km/h"
+      ],
+      "answer": "C",
+      "explanation": "Conductores y pasajeros de motocicletas deben usar casco de protección homologado cuando circulen en todo tipo de vías (artículo 118.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118"
+    },
+    {
+      "id": "a2-019",
+      "type": "single",
+      "topic": "Equipo de protección",
+      "text": "¿Cómo debe llevarse el casco al circular en motocicleta?",
+      "options": [
+        "Basta con llevarlo puesto, aunque no esté abrochado",
+        "Homologado y adecuadamente abrochado",
+        "Abrochado solo en vías interurbanas",
+        "Homologado solo si se circula a más de 90 km/h"
+      ],
+      "answer": "B",
+      "explanation": "El casco debe estar homologado conforme al Reglamento UNECE R22 y llevarse adecuadamente abrochado (artículo 118.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118"
+    },
+    {
+      "id": "a2-020",
+      "type": "single",
+      "topic": "Equipo de protección",
+      "text": "¿Cuándo es obligatorio que conductor y pasajero de una motocicleta lleven guantes de protección?",
+      "options": [
+        "Nunca: solo son recomendables",
+        "Cuando circulen por vías interurbanas",
+        "Solo durante el examen de conducir",
+        "Solo entre el ocaso y la salida del sol"
+      ],
+      "answer": "B",
+      "explanation": "Los guantes de protección son obligatorios para conductores y pasajeros cuando circulen por vías interurbanas (artículo 118.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118"
+    },
+    {
+      "id": "a2-021",
+      "type": "match",
+      "topic": "Equipo de protección",
+      "text": "Indica en qué vías es obligatorio cada elemento de protección para quienes viajan en motocicleta.",
+      "options": ["En todo tipo de vías", "Solo en vías interurbanas", "Solo en autopistas y autovías"],
+      "items": [
+        { "text": "Casco de protección homologado", "answer": "A" },
+        { "text": "Guantes de protección", "answer": "B" },
+        { "text": "Calzado cerrado que cubra todo el pie", "answer": "A" }
+      ],
+      "explanation": "El casco y el calzado cerrado son obligatorios en todo tipo de vías; los guantes, cuando se circula por vías interurbanas (artículo 118.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118"
+    },
+    {
+      "id": "a2-022",
+      "type": "single",
+      "topic": "Equipo de protección",
+      "text": "¿En qué caso quedan exentos de usar el casco los ocupantes de un vehículo de tres ruedas o un cuadriciclo?",
+      "options": [
+        "Cuando circulen a menos de 30 km/h",
+        "Cuando circulen por vías urbanas",
+        "Cuando el vehículo tenga estructura de autoprotección y cinturones de seguridad, y así conste en su documentación",
+        "Cuando el conductor tenga más de dos años de antigüedad"
+      ],
+      "answer": "C",
+      "explanation": "Si el vehículo cuenta con estructuras de autoprotección y cinturones de seguridad, y así consta en la tarjeta de inspección técnica o en el certificado de características, sus ocupantes quedan exentos del casco, los guantes y el calzado cerrado, pero deben usar el cinturón (artículo 118.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a118"
+    },
+    {
+      "id": "a2-023",
+      "type": "single",
+      "topic": "Equipo de protección",
+      "text": "¿Puede el conductor de una motocicleta usar un intercomunicador mientras conduce?",
+      "options": [
+        "No, cualquier sistema de comunicación está prohibido",
+        "Sí, cualquier auricular sirve si el volumen es bajo",
+        "Sí, si es un dispositivo inalámbrico certificado u homologado integrado en el casco, usado para intercomunicación o navegación y sin afectar a la seguridad",
+        "Solo si la motocicleta está detenida en un semáforo"
+      ],
+      "answer": "C",
+      "explanation": "Se exceptúan de la prohibición los dispositivos inalámbricos certificados u homologados integrados en el casco, exclusivamente con fines de intercomunicación o navegación y siempre que no afecten a la seguridad de la conducción (artículo 18.2 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a18"
+    },
+    {
+      "id": "a2-024",
+      "type": "single",
+      "topic": "Equipo de protección",
+      "text": "¿Está permitido conducir una motocicleta con auriculares conectados a un reproductor de música?",
+      "options": [
+        "Sí, en cualquier caso",
+        "Sí, pero solo con un auricular",
+        "Sí, si se circula por vías urbanas",
+        "No, está prohibido"
+      ],
+      "answer": "D",
+      "explanation": "Queda prohibido conducir utilizando cascos de audio, auriculares o instrumentos similares conectados a aparatos receptores o reproductores de sonido (artículo 18.2 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a18"
+    },
+    {
+      "id": "a2-025",
+      "type": "single",
+      "topic": "Pasajero y remolque",
+      "text": "Como norma general, ¿qué edad debe tener el pasajero de una motocicleta?",
+      "options": ["Más de siete años", "Más de diez años", "Más de doce años", "Más de catorce años"],
+      "answer": "C",
+      "explanation": "En las motocicletas puede viajar un pasajero mayor de doce años que utilice casco homologado (artículo 12.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a12"
+    },
+    {
+      "id": "a2-026",
+      "type": "single",
+      "topic": "Pasajero y remolque",
+      "text": "Excepcionalmente, ¿quién puede llevar en una motocicleta a un pasajero mayor de siete años y menor de doce?",
+      "options": [
+        "Cualquier conductor con más de dos años de permiso",
+        "Su padre, madre o tutor, o una persona mayor de edad autorizada por ellos",
+        "Cualquier conductor, si el trayecto es urbano",
+        "Nadie: no existe ninguna excepción"
+      ],
+      "answer": "B",
+      "explanation": "Los mayores de siete años pueden viajar en motocicletas conducidas por su padre, madre o tutor o por personas mayores de edad autorizadas por ellos, siempre con casco homologado (artículo 12.2 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a12"
+    },
+    {
+      "id": "a2-027",
+      "type": "yesno",
+      "topic": "Pasajero y remolque",
+      "text": "Indica si cada afirmación sobre el pasajero de una motocicleta es correcta.",
+      "statements": [
+        { "text": "Puede viajar sentado de lado si lleva el casco abrochado.", "answer": false },
+        { "text": "Debe ocupar el asiento correspondiente, detrás del conductor.", "answer": true },
+        { "text": "Un niño pequeño puede situarse entre el conductor y el manillar.", "answer": false }
+      ],
+      "explanation": "El pasajero debe ir a horcajadas, con los pies apoyados en los reposapiés laterales y en el asiento situado detrás del conductor. En ningún caso puede situarse entre quien conduce y el manillar (artículo 12.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a12"
+    },
+    {
+      "id": "a2-028",
+      "type": "single",
+      "topic": "Pasajero y remolque",
+      "text": "¿Qué condición debe cumplir la motocicleta para poder llevar un pasajero?",
+      "options": [
+        "Que tenga más de 125 cm³",
+        "Que así conste en su permiso de circulación",
+        "Que disponga de sidecar",
+        "Que tenga menos de cuatro años de antigüedad"
+      ],
+      "answer": "B",
+      "explanation": "El pasajero solo puede viajar si así consta en la licencia o permiso de circulación del vehículo (artículo 12.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a12"
+    },
+    {
+      "id": "a2-029",
+      "type": "single",
+      "topic": "Pasajero y remolque",
+      "text": "Una motocicleta puede arrastrar un remolque siempre que este no supere un determinado porcentaje de la masa en vacío de la motocicleta. ¿Cuál?",
+      "options": ["El 25 %", "El 50 %", "El 75 %", "El 100 %"],
+      "answer": "B",
+      "explanation": "Las motocicletas pueden arrastrar un remolque o semirremolque que no supere el 50 % de la masa en vacío del vehículo tractor (artículo 12.3 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a12"
+    },
+    {
+      "id": "a2-030",
+      "type": "yesno",
+      "topic": "Pasajero y remolque",
+      "text": "Circulas fuera de poblado con una motocicleta que arrastra un remolque. Indica si cada afirmación es correcta.",
+      "statements": [
+        { "text": "Solo puedes circular de día y en condiciones que no disminuyan la visibilidad.", "answer": true },
+        { "text": "Puedes transportar a una persona en el remolque si lleva casco.", "answer": false },
+        { "text": "Debes reducir la velocidad un 10 % respecto a los límites genéricos.", "answer": true }
+      ],
+      "explanation": "Con remolque se exige circular de día y con buena visibilidad, reducir la velocidad un 10 % respecto a las velocidades genéricas y no transportar personas en el vehículo remolcado en ningún caso (artículo 12.3 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a12"
+    },
+    {
+      "id": "a2-031",
+      "type": "single",
+      "topic": "Pasajero y remolque",
+      "text": "¿A qué velocidad máxima puede circular por una autopista una motocicleta que arrastra un remolque?",
+      "options": ["80 km/h", "90 km/h", "108 km/h", "120 km/h"],
+      "answer": "C",
+      "explanation": "Con remolque la velocidad se reduce un 10 % respecto a la genérica (artículo 12.3 del Reglamento General de Circulación). El límite de las motocicletas en autopista es de 120 km/h, así que queda en 108 km/h.",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a12"
+    },
+    {
+      "id": "a2-032",
+      "type": "single",
+      "topic": "Velocidad",
+      "text": "¿Cuál es la velocidad máxima genérica de una motocicleta en autopistas y autovías?",
+      "options": ["90 km/h", "100 km/h", "110 km/h", "120 km/h"],
+      "answer": "D",
+      "explanation": "La velocidad máxima de turismos y motocicletas en autopistas y autovías es de 120 km/h (artículo 48.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48"
+    },
+    {
+      "id": "a2-033",
+      "type": "single",
+      "topic": "Velocidad",
+      "text": "¿Cuál es la velocidad máxima genérica de una motocicleta en una carretera convencional?",
+      "options": ["80 km/h", "90 km/h", "100 km/h", "120 km/h"],
+      "answer": "B",
+      "explanation": "En carreteras convencionales la velocidad máxima de turismos y motocicletas es de 90 km/h (artículo 48.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48"
+    },
+    {
+      "id": "a2-034",
+      "type": "single",
+      "topic": "Velocidad",
+      "text": "En una carretera convencional con separación física de los dos sentidos de circulación, ¿qué límite máximo puede fijar el titular de la vía para las motocicletas?",
+      "options": ["90 km/h", "100 km/h", "110 km/h", "120 km/h"],
+      "answer": "B",
+      "explanation": "En carreteras convencionales con separación física de sentidos, el titular de la vía puede fijar un límite máximo de 100 km/h para turismos y motocicletas (artículo 48.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a48"
+    },
+    {
+      "id": "a2-035",
+      "type": "match",
+      "topic": "Velocidad",
+      "text": "Relaciona cada tipo de vía urbana con su límite genérico de velocidad.",
+      "options": ["20 km/h", "30 km/h", "50 km/h"],
+      "items": [
+        { "text": "Vía con plataforma única de calzada y acera", "answer": "A" },
+        { "text": "Vía de un único carril por sentido de circulación", "answer": "B" },
+        { "text": "Vía de dos o más carriles por sentido de circulación", "answer": "C" }
+      ],
+      "explanation": "El límite genérico en vías urbanas es de 20 km/h con plataforma única, 30 km/h con un único carril por sentido y 50 km/h con dos o más carriles por sentido (artículo 50.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50"
+    },
+    {
+      "id": "a2-036",
+      "type": "single",
+      "topic": "Velocidad",
+      "text": "¿Cuál es el límite genérico de velocidad en una travesía?",
+      "options": ["30 km/h", "40 km/h", "50 km/h", "70 km/h"],
+      "answer": "C",
+      "explanation": "El límite genérico en travesías es de 50 km/h para todo tipo de vehículos, y puede rebajarse previa señalización (artículo 50.5 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a50"
+    },
+    {
+      "id": "a2-037",
+      "type": "single",
+      "topic": "Velocidad",
+      "text": "En una carretera convencional limitada a 90 km/h, ¿puede una motocicleta rebasar ese límite en 20 km/h para adelantar?",
+      "options": [
+        "Sí, siempre que adelante a un vehículo que circule a menor velocidad",
+        "Sí, pero solo de día",
+        "No, esa posibilidad está derogada",
+        "Sí, pero solo las motocicletas, no los turismos"
+      ],
+      "answer": "C",
+      "explanation": "El artículo 51 del Reglamento General de Circulación, que permitía rebasar la velocidad máxima en adelantamientos, está derogado desde el 21 de marzo de 2022.",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a51"
+    },
+    {
+      "id": "a2-038",
+      "type": "single",
+      "topic": "Normas de circulación",
+      "text": "¿Qué alumbrado debe llevar encendido una motocicleta que circula de día?",
+      "options": [
+        "Ninguno, salvo con niebla o lluvia intensa",
+        "El de corto alcance o cruce, en cualquier vía",
+        "El de largo alcance, en vías interurbanas",
+        "Solo el de posición"
+      ],
+      "answer": "B",
+      "explanation": "Las motocicletas deben llevar encendida durante el día la luz de corto alcance o cruce cuando circulen por cualquier vía (artículo 104 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a104"
+    },
+    {
+      "id": "a2-039",
+      "type": "single",
+      "topic": "Normas de circulación",
+      "text": "¿Cuándo puede una motocicleta circular por el arcén de la derecha en uso extraordinario?",
+      "options": [
+        "Siempre que el arcén sea transitable",
+        "En cualquier vía, si hay mucho tráfico",
+        "En los tramos habilitados y señalizados para ello, cuando la circulación de los carriles esté detenida por congestión",
+        "Nunca"
+      ],
+      "answer": "C",
+      "explanation": "El uso extraordinario del arcén derecho por motocicletas solo está habilitado en tramos previamente acordados y señalizados, y únicamente cuando la circulación de los carriles esté detenida por congestión (artículo 36.3 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a36"
+    },
+    {
+      "id": "a2-040",
+      "type": "single",
+      "topic": "Normas de circulación",
+      "text": "Circulas en motocicleta por un arcén habilitado para uso extraordinario durante una retención. ¿Cuál es la velocidad máxima?",
+      "options": ["20 km/h", "30 km/h", "40 km/h", "50 km/h"],
+      "answer": "B",
+      "explanation": "En el uso extraordinario del arcén por motocicletas la velocidad está limitada a 30 km/h (artículo 36.3 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a36"
+    },
+    {
+      "id": "a2-041",
+      "type": "yesno",
+      "topic": "Normas de circulación",
+      "text": "Circulas en motocicleta por un arcén habilitado para uso extraordinario. Indica si cada afirmación es correcta.",
+      "statements": [
+        { "text": "Puedes circular en paralelo con otra motocicleta.", "answer": false },
+        { "text": "Debes abandonar el arcén si fuera preciso para no poner en riesgo a los vehículos obligados a circular por él.", "answer": true }
+      ],
+      "explanation": "Solo se puede circular en columna de a uno y extremando la precaución. Los motoristas deben asegurarse de no poner en riesgo a los vehículos obligados a circular por el arcén y abandonarlo si fuera preciso (artículo 36.3 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a36"
+    },
+    {
+      "id": "a2-042",
+      "type": "single",
+      "topic": "Normas de circulación",
+      "text": "¿Cuál de estos vehículos tiene prohibido circular por autopistas y autovías?",
+      "options": ["Una motocicleta del permiso A1", "Una motocicleta del permiso A2", "Un ciclomotor", "Una motocicleta con sidecar"],
+      "answer": "C",
+      "explanation": "Se prohíbe circular por autopistas y autovías con vehículos de tracción animal, bicicletas, ciclomotores y vehículos para personas de movilidad reducida (artículo 38.1 del Reglamento General de Circulación). Las motocicletas no están incluidas en la prohibición.",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a38"
+    },
+    {
+      "id": "a2-043",
+      "type": "single",
+      "topic": "Normas de circulación",
+      "text": "En una carretera con un solo carril por sentido adelantas a un ciclista. ¿Qué anchura de seguridad debes guardar como mínimo?",
+      "options": ["1 metro", "1,5 metros", "2 metros", "No hay una distancia mínima establecida"],
+      "answer": "B",
+      "explanation": "Al adelantar a peatones, ciclomotores, vehículos de movilidad personal o ciclistas hay que ocupar parte o la totalidad del carril contiguo o contrario y guardar una anchura de seguridad de al menos 1,5 metros (artículo 85.4 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85"
+    },
+    {
+      "id": "a2-044",
+      "type": "single",
+      "topic": "Normas de circulación",
+      "text": "Vas a adelantar a un ciclomotor en una calzada con más de un carril por sentido. ¿Cómo debes hacerlo?",
+      "options": [
+        "Dejando 1 metro de separación lateral",
+        "Dejando 1,5 metros de separación lateral, sin necesidad de cambiar de carril",
+        "Cambiando completamente de carril",
+        "Compartiendo el carril con el ciclomotor si hay espacio"
+      ],
+      "answer": "C",
+      "explanation": "Cuando la calzada cuenta con más de un carril por sentido, es obligatorio el cambio completo de carril para adelantar a ciclomotores, ciclistas y demás usuarios citados en el artículo 85.4 del Reglamento General de Circulación.",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a85"
+    },
+    {
+      "id": "a2-045",
+      "type": "single",
+      "topic": "Normas de circulación",
+      "text": "¿Qué distancia debes dejar con el vehículo que circula delante?",
+      "options": [
+        "Siempre 50 metros",
+        "La que permita detenerte, en caso de frenado brusco, sin colisionar con él",
+        "La equivalente a la longitud de tu motocicleta",
+        "Ninguna en particular si circulas a menos de 50 km/h"
+      ],
+      "answer": "B",
+      "explanation": "Hay que dejar un espacio libre que permita detenerse, en caso de frenado brusco, sin colisionar, teniendo en cuenta especialmente la velocidad y las condiciones de adherencia y frenado (artículo 54.1 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a54"
+    },
+    {
+      "id": "a2-046",
+      "type": "single",
+      "topic": "Alcohol y puntos",
+      "text": "Con carácter general, ¿cuál es la tasa máxima de alcohol en aire espirado permitida al conductor de una motocicleta?",
+      "options": ["0,0 mg/l", "0,15 mg/l", "0,25 mg/l", "0,50 mg/l"],
+      "answer": "C",
+      "explanation": "No se puede circular con una tasa de alcohol en aire espirado superior a 0,25 miligramos por litro, equivalente a 0,5 gramos por litro en sangre (artículo 20 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20"
+    },
+    {
+      "id": "a2-047",
+      "type": "single",
+      "topic": "Alcohol y puntos",
+      "text": "Acabas de obtener el permiso A2 y es tu primer permiso. ¿Qué tasa de alcohol en aire espirado no puedes superar durante los dos años siguientes?",
+      "options": ["0,0 mg/l", "0,15 mg/l", "0,25 mg/l", "0,30 mg/l"],
+      "answer": "B",
+      "explanation": "Durante los dos años siguientes a la obtención del permiso que habilita para conducir no se puede superar 0,15 miligramos por litro en aire espirado ni 0,3 gramos por litro en sangre (artículo 20 del Reglamento General de Circulación).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514#a20"
+    },
+    {
+      "id": "a2-048",
+      "type": "single",
+      "topic": "Alcohol y puntos",
+      "text": "¿Qué tasa de alcohol en aire espirado puede tener como máximo un conductor menor de edad?",
+      "options": ["0,0 mg/l", "0,15 mg/l", "0,25 mg/l", "La misma que cualquier otro conductor"],
+      "answer": "A",
+      "explanation": "En ningún caso el conductor menor de edad puede circular con una tasa de alcohol superior a 0 gramos por litro en sangre o a 0 miligramos por litro en aire espirado (artículo 14.1 de la Ley sobre Tráfico).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a14"
+    },
+    {
+      "id": "a2-049",
+      "type": "single",
+      "topic": "Alcohol y puntos",
+      "text": "Con carácter general, ¿qué crédito inicial de puntos se asigna al titular de un permiso de conducción?",
+      "options": ["8 puntos", "10 puntos", "12 puntos", "15 puntos"],
+      "answer": "C",
+      "explanation": "Al titular de un permiso o licencia de conducción se le asigna un crédito inicial de doce puntos (artículo 63.1 de la Ley sobre Tráfico).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a63"
+    },
+    {
+      "id": "a2-050",
+      "type": "single",
+      "topic": "Alcohol y puntos",
+      "text": "El permiso A2 es tu primer permiso y tiene menos de tres años de antigüedad. ¿Cuál es tu crédito inicial de puntos?",
+      "options": ["6 puntos", "8 puntos", "10 puntos", "12 puntos"],
+      "answer": "B",
+      "explanation": "Se asigna un crédito inicial de ocho puntos al titular de un permiso con una antigüedad no superior a tres años, salvo que ya fuera titular de otro permiso con esa antigüedad (artículo 63.2 de la Ley sobre Tráfico).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a63"
+    },
+    {
+      "id": "a2-051",
+      "type": "single",
+      "topic": "Alcohol y puntos",
+      "text": "¿Cuántos puntos puede llegar a acumular, como máximo, un conductor que no es sancionado?",
+      "options": ["12 puntos", "13 puntos", "14 puntos", "15 puntos"],
+      "answer": "D",
+      "explanation": "Quien mantiene todos sus puntos recibe dos puntos de bonificación durante los tres primeros años y uno más por los tres siguientes, hasta un máximo de quince puntos (artículo 63.4 de la Ley sobre Tráfico).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#a63"
+    },
+    {
+      "id": "a2-052",
+      "type": "single",
+      "topic": "Alcohol y puntos",
+      "text": "¿Cuántos puntos se pierden por no usar el casco, o no usarlo de forma adecuada?",
+      "options": ["2 puntos", "3 puntos", "4 puntos", "6 puntos"],
+      "answer": "C",
+      "explanation": "No hacer uso, o no hacerlo de forma adecuada, del casco y demás elementos de protección obligatorios supone la pérdida de 4 puntos (anexo II, apartado 15, de la Ley sobre Tráfico).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#anii"
+    },
+    {
+      "id": "a2-053",
+      "type": "single",
+      "topic": "Alcohol y puntos",
+      "text": "¿Cuántos puntos se pierden por conducir sujetando el teléfono móvil con la mano?",
+      "options": ["2 puntos", "3 puntos", "4 puntos", "6 puntos"],
+      "answer": "D",
+      "explanation": "Utilizar, sujetándolo con la mano, un dispositivo de telefonía móvil mientras se conduce supone la pérdida de 6 puntos (anexo II, apartado 8, de la Ley sobre Tráfico).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#anii"
+    },
+    {
+      "id": "a2-054",
+      "type": "single",
+      "topic": "Alcohol y puntos",
+      "text": "¿Cuántos puntos se pierden por conducir una motocicleta con el teléfono móvil ajustado entre el casco y la cabeza?",
+      "options": ["Ninguno, solo hay multa", "3 puntos", "4 puntos", "6 puntos"],
+      "answer": "B",
+      "explanation": "Conducir manteniendo ajustado entre el casco y la cabeza un dispositivo de telefonía móvil supone la pérdida de 3 puntos, igual que conducir con cascos de audio o auriculares (anexo II, apartado 20, de la Ley sobre Tráfico).",
+      "reference": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722#anii"
+    }
+  ]
+}
