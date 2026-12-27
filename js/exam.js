@@ -176,6 +176,7 @@ function normalizeQuestion(raw, index, caseIds, problems) {
     caseStudy: null,
     original: null,
     fixedOrder: raw.fixedOrder === true,
+    format: str(raw.format),
   };
 
   const caseId = str(raw.caseStudy);
@@ -405,7 +406,49 @@ function displayOrder(q, shuffleOptions, rng) {
   return null;
 }
 
-/** Preguntas que cumplen los filtros elegidos (temas, no vistas, falladas, ids). */
+/* ---------- tipos de pregunta (para filtrar la práctica) ---------- */
+
+export const CASE_STUDY_KIND = 'Caso de estudio';
+
+const KIND_BY_TYPE = {
+  single: 'Respuesta única',
+  multiple: 'Respuesta múltiple',
+  yesno: 'Sí / No',
+  order: 'Ordenar',
+  match: 'Emparejar',
+};
+const KIND_ORDER = [
+  'Respuesta única',
+  'Respuesta múltiple',
+  'Sí / No',
+  'Desplegables',
+  'Arrastrar y soltar',
+  'Ordenar',
+  'Emparejar',
+  CASE_STUDY_KIND,
+];
+
+/**
+ * Tipos a los que pertenece una pregunta: su formato (el indicado en "format"
+ * o, si falta, el que corresponde a su tipo) y, además, si es de un caso de estudio.
+ */
+export function questionKinds(q) {
+  const kinds = [q.format || KIND_BY_TYPE[q.type]];
+  if (q.caseStudy) kinds.push(CASE_STUDY_KIND);
+  return kinds;
+}
+
+/** Tipos presentes en un banco con el número de preguntas de cada uno. */
+export function bankKinds(bank) {
+  const counts = new Map();
+  for (const q of bank.questions) for (const kind of questionKinds(q)) counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  const rank = (kind) => (KIND_ORDER.includes(kind) ? KIND_ORDER.indexOf(kind) : KIND_ORDER.length);
+  return [...counts]
+    .map(([label, count]) => ({ label, count }))
+    .sort((a, b) => rank(a.label) - rank(b.label) || a.label.localeCompare(b.label, 'es'));
+}
+
+/** Preguntas que cumplen los filtros elegidos (temas, tipos, no vistas, falladas, ids). */
 export function selectQuestions(bank, opts = {}, progress = {}) {
   let pool = bank.questions;
   if (opts.ids?.length) {
@@ -415,6 +458,10 @@ export function selectQuestions(bank, opts = {}, progress = {}) {
   if (opts.topics?.length) {
     const topics = new Set(opts.topics);
     pool = pool.filter((q) => topics.has(q.topic || NO_TOPIC));
+  }
+  if (opts.kinds?.length) {
+    const kinds = new Set(opts.kinds);
+    pool = pool.filter((q) => questionKinds(q).some((kind) => kinds.has(kind)));
   }
   if (opts.filter === 'unseen') pool = pool.filter((q) => !progress[q.id]);
   if (opts.filter === 'failed') pool = pool.filter((q) => progress[q.id]?.last === 'ko');
@@ -448,10 +495,12 @@ export function buildSession(bank, opts = {}, progress = {}, rng = Math.random) 
 
   const mode = opts.mode === 'exam' ? 'exam' : 'practice';
   const minutes = Number(opts.timeLimitMinutes);
+  const createdAt = Date.now();
   return {
+    id: `${createdAt.toString(36)}${Math.floor(rng() * 36 ** 4).toString(36).padStart(4, '0')}`,
     bankId: bank.id,
     mode,
-    createdAt: Date.now(),
+    createdAt,
     index: 0,
     elapsedSec: 0,
     timeLimitSec: mode === 'exam' && minutes > 0 ? Math.round(minutes * 60) : null,

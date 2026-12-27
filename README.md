@@ -9,10 +9,10 @@ Es una PWA estática: no tiene backend, no necesita compilación ni dependencias
 - **Modo práctica**: corrección y explicación después de cada pregunta.
 - **Modo examen**: sin corrección hasta el final, con cronómetro y nota.
 - **Tipos de pregunta**: respuesta única, respuesta múltiple, Sí/No por afirmación, ordenar pasos, emparejar o desplegables, y casos de estudio compartidos por varias preguntas.
-- **Filtros**: por tema, solo preguntas no vistas o solo falladas; cantidad de preguntas y barajado configurables.
+- **Filtros**: por tema, por tipo de pregunta (respuesta única, Sí/No, arrastrar y soltar, casos de estudio…), solo preguntas no vistas o solo falladas; cantidad de preguntas y barajado configurables.
 - **Preguntas bilingües**: un conmutador ES/EN muestra la traducción o el texto original de cada pregunta.
 - **Seguimiento**: preguntas vistas, porcentaje de acierto, historial de intentos y repaso de las falladas.
-- **Test en curso**: se guarda automáticamente y se puede continuar más tarde.
+- **Varios tests en curso**: cada test se guarda automáticamente y se puede continuar más tarde; puede haber varios a la vez, también del mismo banco.
 
 ## Ponerla en marcha
 
@@ -73,6 +73,7 @@ Solo `title` y `questions` son obligatorios. Campos comunes a todas las pregunta
 | `label` | No | Etiqueta corta junto al tema; por ejemplo, el número de la pregunta en el material de origen (`"#51"`) |
 | `original` | No | Textos en el idioma original (ver [Preguntas bilingües](#preguntas-bilingües)) |
 | `caseStudy` | No | `id` del caso de estudio al que pertenece |
+| `format` | No | Formato de la pregunta en el examen, para practicar por tipos (por ejemplo, `"Arrastrar y soltar"`). Si falta, se deduce de `type` |
 | `fixedOrder` | No | `true` para no barajar sus opciones (por ejemplo, «Todas las anteriores») |
 
 \* Si se omite, se deduce `single`, `multiple` o `yesno` a partir del contenido.

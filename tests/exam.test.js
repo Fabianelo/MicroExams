@@ -4,12 +4,14 @@ import { test } from 'node:test';
 
 import {
   BankError,
+  bankKinds,
   buildSession,
   grade,
   isComplete,
   localizeCase,
   localizeQuestion,
   progressStats,
+  questionKinds,
   recordAnswer,
   safeImage,
   safeLink,
@@ -144,6 +146,8 @@ test('buildSession respeta la cantidad y mantiene juntos los casos de estudio', 
     assert.equal(ids.indexOf('g') - ids.indexOf('f'), 1);
   }
   const short = buildSession(bank, { count: 3 });
+  assert.match(short.id, /^[a-z0-9]+$/);
+  assert.equal(new Set(Array.from({ length: 20 }, () => buildSession(bank, { count: 1 }).id)).size, 20);
   assert.deepEqual(short.items.map((it) => it.qid), ['a', 'b', 'c']);
   assert.equal(short.mode, 'practice');
   assert.equal(short.timeLimitSec, null);
@@ -285,4 +289,33 @@ test('original: rechaza traducciones con distinto número de elementos', () => {
   assert.throws(bad({ type: 'yesno', text: 'p', statements: [{ text: 's', answer: true }], original: { statements: [] } }), /original\.statements/);
   assert.throws(bad({ text: 'p', options: ['a', 'b'], answer: 0, original: 'texto' }), /debe ser un objeto/);
   assert.equal(validateBank({ title: 't', questions: [{ text: 'p', options: ['a', 'b'], answer: 0 }] }).hasOriginal, false);
+});
+
+test('tipos de pregunta: se deducen del tipo, de "format" y del caso de estudio, y sirven de filtro', () => {
+  assert.deepEqual(questionKinds(q('a')), ['Respuesta única']);
+  assert.deepEqual(questionKinds(q('c')), ['Sí / No']);
+  assert.deepEqual(questionKinds(q('f')), ['Respuesta única', 'Caso de estudio']);
+  assert.deepEqual(bankKinds(bank), [
+    { label: 'Respuesta única', count: 3 },
+    { label: 'Respuesta múltiple', count: 1 },
+    { label: 'Sí / No', count: 1 },
+    { label: 'Ordenar', count: 1 },
+    { label: 'Emparejar', count: 1 },
+    { label: 'Caso de estudio', count: 2 },
+  ]);
+  assert.deepEqual(selectQuestions(bank, { kinds: ['Sí / No', 'Ordenar'] }).map((x) => x.id), ['c', 'd']);
+  assert.deepEqual(selectQuestions(bank, { kinds: ['Caso de estudio'] }).map((x) => x.id), ['f', 'g']);
+  assert.deepEqual(selectQuestions(bank, { kinds: ['Caso de estudio'], topics: ['T1'] }).map((x) => x.id), []);
+  assert.equal(selectQuestions(bank, { kinds: [] }).length, 7);
+
+  const custom = validateBank({
+    title: 't',
+    questions: [
+      { id: 'dd', type: 'match', format: 'Arrastrar y soltar', text: 'p', options: ['a', 'b'], items: [{ text: 'i', answer: 0 }] },
+      { id: 'yn', format: 'Sí / No', text: 'p', options: ['Sí', 'No'], answer: 'A' },
+      { id: 'hs', type: 'match', format: 'Desplegables', text: 'p', options: ['a', 'b'], items: [{ text: 'i', answer: 0 }] },
+    ],
+  });
+  assert.deepEqual(bankKinds(custom).map((k) => k.label), ['Sí / No', 'Desplegables', 'Arrastrar y soltar']);
+  assert.deepEqual(selectQuestions(custom, { kinds: ['Arrastrar y soltar'] }).map((x) => x.id), ['dd']);
 });

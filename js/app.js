@@ -1,4 +1,4 @@
-// Arranque de la aplicación y enrutado por hash (#/, #/banco/<id>, #/test, #/resultado).
+// Arranque de la aplicación y enrutado por hash (#/, #/banco/<id>, #/test/<id>, #/resultado).
 
 import { closeDialogs, h, navigate } from './ui.js';
 import { homeView } from './views/home.js';
@@ -9,7 +9,7 @@ import { setupView } from './views/setup.js';
 const ROUTES = [
   [/^#?\/?$/, homeView],
   [/^#\/banco\/([^/]+)$/, setupView],
-  [/^#\/test$/, quizView],
+  [/^#\/test(?:\/([^/]+))?$/, quizView],
   [/^#\/resultado$/, resultsView],
 ];
 
@@ -36,7 +36,7 @@ async function route() {
     const match = hash.match(pattern);
     if (!match) continue;
     try {
-      const result = await view(...match.slice(1).map(safeDecode));
+      const result = await view(...match.slice(1).map((part) => (part === undefined ? part : safeDecode(part))));
       if (ticket !== current) {
         result.cleanup?.(); // se navegó a otra pantalla mientras cargaba
         return;

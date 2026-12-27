@@ -4,8 +4,9 @@ import { grade, isComplete, localizeCase, localizeQuestion, summarize } from '..
 import { renderAnswer, renderFeedback, renderStatement } from '../question.js';
 import {
   addHistory,
-  clearSession,
+  deleteSession,
   getSession,
+  listSessions,
   getShowOriginal,
   loadBank,
   saveAnswer,
@@ -29,9 +30,10 @@ import {
 
 const LOW_TIME_SEC = 300;
 
-export async function quizView() {
+export async function quizView(id) {
   const el = h('div', { class: 'view view--quiz' });
-  const session = getSession();
+  // Sin id (enlaces antiguos a #/test) se abre el test usado más recientemente.
+  const session = id ? getSession(id) : (listSessions()[0] ?? null);
   if (!session) {
     navigate('#/');
     return { el };
@@ -40,8 +42,8 @@ export async function quizView() {
   try {
     bank = await loadBank(session.bankId);
   } catch {
-    clearSession();
-    toast('El banco de este test ya no está disponible.', 'error');
+    // No se borra el test: el banco puede faltar solo de forma temporal (sin conexión).
+    toast('El banco de este test no está disponible ahora.', 'error');
     navigate('#/');
     return { el };
   }
@@ -50,7 +52,7 @@ export async function quizView() {
   const cases = new Map(bank.caseStudies.map((c) => [c.id, c]));
   session.items = session.items.filter((it) => byId.has(it.qid));
   if (!session.items.length) {
-    clearSession();
+    deleteSession(session.id);
     navigate(bankHash(bank.id));
     return { el };
   }
@@ -110,7 +112,7 @@ export async function quizView() {
     const summary = summarize(bank, session);
     finished = true;
     clearInterval(interval);
-    clearSession();
+    deleteSession(session.id);
     if (!summary.total) {
       navigate(bankHash(bank.id));
       return;

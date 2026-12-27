@@ -2,8 +2,8 @@
 
 import { buildSession, localizeQuestion } from '../exam.js';
 import { renderAnswer, renderFeedback, renderStatement } from '../question.js';
-import { getLastResult, getProgress, getShowOriginal, loadBank, saveSession, setShowOriginal } from '../store.js';
-import { bankHash, formatDate, formatTime, h, icon, languageToggle, navigate, progressBar, ring } from '../ui.js';
+import { MAX_SESSIONS, getLastResult, getProgress, getShowOriginal, listSessions, loadBank, saveSession, setShowOriginal } from '../store.js';
+import { bankHash, formatDate, formatTime, h, icon, languageToggle, navigate, progressBar, ring, sessionHash, toast } from '../ui.js';
 
 export async function resultsView() {
   const el = h('div', { class: 'view' });
@@ -109,9 +109,13 @@ export async function resultsView() {
   };
 
   const retryFailed = () => {
+    if (listSessions().length >= MAX_SESSIONS) {
+      toast(`Ya tienes ${MAX_SESSIONS} tests en curso. Termina o descarta alguno para empezar otro.`, 'error');
+      return;
+    }
     const retry = buildSession(bank, { mode: 'practice', ids: failedIds, shuffleQuestions: true }, getProgress(bank.id));
     saveSession(retry);
-    navigate('#/test');
+    navigate(sessionHash(retry.id));
   };
 
   el.append(

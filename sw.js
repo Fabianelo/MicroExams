@@ -3,7 +3,7 @@
 // la actualiza en segundo plano, así que los cambios se ven al abrir la app
 // por segunda vez. Sube el número de versión para vaciar la caché antigua.
 
-const CACHE = 'microexams-v3';
+const CACHE = 'microexams-v4';
 
 const SHELL = [
   './',
@@ -18,6 +18,7 @@ const SHELL = [
   'js/views/home.js',
   'js/views/quiz.js',
   'js/views/results.js',
+  'js/views/session-card.js',
   'js/views/setup.js',
   'icons/icon.svg',
   'icons/icon-192.png',

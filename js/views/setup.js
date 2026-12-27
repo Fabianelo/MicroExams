@@ -1,18 +1,20 @@
 // Configuración de un test: modo, filtros, número de preguntas y tiempo.
 
-import { NO_TOPIC, buildSession, progressStats, selectQuestions } from '../exam.js';
+import { NO_TOPIC, bankKinds, buildSession, progressStats, selectQuestions } from '../exam.js';
 import {
+  MAX_SESSIONS,
   clearProgress,
   deleteBank,
   getHistory,
   getOptions,
   getProgress,
-  getSession,
+  listSessions,
   loadBank,
   saveOptions,
   saveSession,
 } from '../store.js';
-import { confirmDialog, formatDate, h, icon, navigate, redraw, toast } from '../ui.js';
+import { confirmDialog, formatDate, h, icon, navigate, redraw, sessionHash, toast } from '../ui.js';
+import { sessionCard } from './session-card.js';
 
 const COUNT_CHOICES = [10, 20, 30, 50];
 const MINUTES_PER_QUESTION = 1.5;
@@ -22,6 +24,7 @@ const DEFAULTS = {
   mode: 'practice',
   filter: 'all',
   topics: [],
+  kinds: [],
   count: 20,
   shuffleQuestions: true,
   shuffleOptions: true,
@@ -50,6 +53,32 @@ function segmented(label, value, choices, onPick) {
   );
 }
 
+/** Grupo de etiquetas de selección múltiple. Sin ninguna marcada no se filtra. */
+function chipGroup(label, choices, selected, onChange, emptyHelp) {
+  return [
+    h('p', { class: 'label' }, label),
+    h(
+      'div',
+      { class: 'chips', role: 'group', 'aria-label': label },
+      choices.map(({ value, text }) => {
+        const on = selected.includes(value);
+        return h(
+          'button',
+          {
+            type: 'button',
+            class: `chipbtn${on ? ' is-selected' : ''}`,
+            'aria-pressed': String(on),
+            dataset: { key: `${label}-${value}` },
+            onclick: () => onChange(on ? selected.filter((v) => v !== value) : [...selected, value]),
+          },
+          text,
+        );
+      }),
+    ),
+    h('p', { class: 'help help--chips' }, selected.length ? 'Solo lo marcado.' : emptyHelp),
+  ];
+}
+
 function toggle(label, checked, key, onToggle) {
   return h(
     'label',
@@ -75,6 +104,8 @@ export async function setupView(bankId) {
   const topics = [...new Set(bank.questions.map((q) => q.topic || NO_TOPIC))].sort((a, b) => a.localeCompare(b, 'es'));
   const opts = { ...DEFAULTS, ...getOptions(bank.id) };
   opts.topics = opts.topics.filter((t) => topics.includes(t));
+  const kinds = bankKinds(bank);
+  opts.kinds = opts.kinds.filter((k) => kinds.some((kind) => kind.label === k));
 
   const body = h('main', { class: 'content' });
   const footer = h('footer', { class: 'actionbar' });
@@ -94,21 +125,19 @@ export async function setupView(bankId) {
     const minutes = opts.minutes ?? bank.timeLimitMinutes ?? Math.max(MINUTES_STEP, Math.ceil((count * MINUTES_PER_QUESTION) / MINUTES_STEP) * MINUTES_STEP);
     const history = getHistory(bank.id).slice(0, 5);
 
-    const start = async () => {
-      if (getSession()) {
-        const ok = await confirmDialog({
-          title: 'Hay un test en curso',
-          message: 'Si empiezas uno nuevo se descartarán las respuestas del test en curso.',
-          okLabel: 'Empezar nuevo',
-        });
-        if (!ok) return;
+    const sessions = listSessions().filter((session) => session.bankId === bank.id);
+
+    const start = () => {
+      if (listSessions().length >= MAX_SESSIONS) {
+        toast(`Ya tienes ${MAX_SESSIONS} tests en curso. Termina o descarta alguno para empezar otro.`, 'error');
+        return;
       }
       const session = buildSession(bank, { ...opts, count, timeLimitMinutes: exam && opts.timed ? minutes : null }, progress);
       if (!saveSession(session)) {
         toast('No se pudo guardar el test en el dispositivo.', 'error');
         return;
       }
-      navigate('#/test');
+      navigate(sessionHash(session.id));
     };
 
     redraw(body, [
@@ -121,7 +150,14 @@ export async function setupView(bankId) {
         h('div', { class: 'stat' }, h('strong', null, String(stats.failed)), h('span', null, 'Falladas')),
       ),
 
-      h('h2', { class: 'section-title' }, 'Modo'),
+      sessions.length
+        ? [
+            h('h2', { class: 'section-title' }, sessions.length === 1 ? 'Test en curso' : `Tests en curso (${sessions.length})`),
+            h('div', { class: 'stack' }, sessions.map((session) => sessionCard(session, bank, draw, { showBank: false }))),
+          ]
+        : null,
+
+      h('h2', { class: 'section-title' }, sessions.length ? 'Nuevo test' : 'Modo'),
       segmented('Modo', opts.mode, [
         ['practice', 'Práctica'],
         ['exam', 'Examen'],
@@ -142,26 +178,23 @@ export async function setupView(bankId) {
       ], (filter) => update({ filter })),
 
       topics.length > 1
-        ? h(
-            'div',
-            { class: 'chips', role: 'group', 'aria-label': 'Temas' },
-            topics.map((topic) => {
-              const on = opts.topics.includes(topic);
-              return h(
-                'button',
-                {
-                  type: 'button',
-                  class: `chipbtn${on ? ' is-selected' : ''}`,
-                  'aria-pressed': String(on),
-                  dataset: { key: `topic-${topic}` },
-                  onclick: () => update({ topics: on ? opts.topics.filter((t) => t !== topic) : [...opts.topics, topic] }),
-                },
-                topic,
-              );
-            }),
+        ? chipGroup(
+            'Temas',
+            topics.map((topic) => ({ value: topic, text: topic })),
+            opts.topics,
+            (values) => update({ topics: values }),
+            'Todos los temas. Toca para filtrar.',
           )
         : null,
-      topics.length > 1 ? h('p', { class: 'help' }, opts.topics.length ? 'Solo los temas marcados.' : 'Todos los temas. Toca para filtrar.') : null,
+      kinds.length > 1
+        ? chipGroup(
+            'Tipos de pregunta',
+            kinds.map((kind) => ({ value: kind.label, text: `${kind.label} (${kind.count})` })),
+            opts.kinds,
+            (values) => update({ kinds: values }),
+            'Todos los tipos. Toca para filtrar.',
+          )
+        : null,
 
       h('h2', { class: 'section-title' }, 'Cantidad'),
       segmented('Cantidad', opts.count > 0 && opts.count < available ? opts.count : 0, [

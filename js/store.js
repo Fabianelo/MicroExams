@@ -43,9 +43,52 @@ export function saveAnswer(bankId, qid, correct) {
   write(`progress:${bankId}`, recordAnswer(getProgress(bankId), qid, correct));
 }
 
-export const getSession = () => read('session', null);
-export const saveSession = (session) => write('session', session);
-export const clearSession = () => remove('session');
+/* Tests en curso: uno por clave, para poder tener varios a la vez. */
+
+export const MAX_SESSIONS = 12;
+const SESSION = 'session:';
+
+const isSession = (value) => Boolean(value && typeof value.id === 'string' && Array.isArray(value.items));
+
+/** Tests en curso, del usado más recientemente al más antiguo. */
+export function listSessions() {
+  const sessions = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key?.startsWith(PREFIX + SESSION)) continue;
+      const session = read(key.slice(PREFIX.length), null);
+      if (isSession(session)) sessions.push(session);
+    }
+  } catch {
+    return [];
+  }
+  return sessions.sort((a, b) => (b.updatedAt ?? b.createdAt ?? 0) - (a.updatedAt ?? a.createdAt ?? 0));
+}
+
+export function getSession(id) {
+  const session = read(SESSION + id, null);
+  return isSession(session) ? session : null;
+}
+
+export function saveSession(session) {
+  session.updatedAt = Date.now();
+  return write(SESSION + session.id, session);
+}
+
+export const deleteSession = (id) => remove(SESSION + id);
+
+/** Las versiones anteriores guardaban un único test en la clave "session". */
+function migrateSingleSession() {
+  const legacy = read('session', null);
+  if (!legacy) return;
+  if (Array.isArray(legacy.items)) {
+    legacy.id ??= `m${(legacy.createdAt ?? Date.now()).toString(36)}`;
+    write(SESSION + legacy.id, legacy);
+  }
+  remove('session');
+}
+migrateSingleSession();
 
 export const getLastResult = () => read('lastResult', null);
 export const saveLastResult = (result) => write('lastResult', result);
@@ -65,7 +108,7 @@ export function addHistory(bankId, entry) {
 
 function forgetBank(bankId) {
   for (const key of ['progress', 'options', 'history']) remove(`${key}:${bankId}`);
-  if (getSession()?.bankId === bankId) clearSession();
+  for (const session of listSessions()) if (session.bankId === bankId) deleteSession(session.id);
   if (getLastResult()?.session?.bankId === bankId) remove('lastResult');
 }
 

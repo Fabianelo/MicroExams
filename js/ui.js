@@ -244,3 +244,4 @@ export function navigate(hash) {
 }
 
 export const bankHash = (id) => `#/banco/${encodeURIComponent(id)}`;
+export const sessionHash = (id) => `#/test/${encodeURIComponent(id)}`;

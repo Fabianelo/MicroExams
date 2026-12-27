@@ -1,49 +1,11 @@
-// Pantalla de inicio: test en curso, bancos disponibles e importación.
+// Pantalla de inicio: tests en curso, bancos disponibles e importación.
 
 import { progressStats, validateBank } from '../exam.js';
-import { clearSession, getProgress, getSession, hasImported, importBank, listBanks } from '../store.js';
-import { bankHash, confirmDialog, h, icon, navigate, progressBar, toast } from '../ui.js';
+import { getProgress, hasImported, importBank, listBanks, listSessions } from '../store.js';
+import { bankHash, confirmDialog, h, icon, progressBar, toast } from '../ui.js';
+import { sessionCard } from './session-card.js';
 
 const MAX_IMPORT_BYTES = 25 * 1024 * 1024;
-
-function resumeCard(session, banks, refresh) {
-  const bank = banks.find((b) => b.id === session.bankId && !b.error);
-  if (!bank) return null;
-  const done = session.items.filter((it) => (session.mode === 'exam' ? it.response.some((v) => v !== null) : it.checked)).length;
-  return h(
-    'section',
-    { class: 'card card--accent' },
-    h('p', { class: 'eyebrow' }, session.mode === 'exam' ? 'Examen en curso' : 'Práctica en curso'),
-    h('h2', { class: 'card__title' }, bank.title),
-    h('p', { class: 'muted' }, `${done} de ${session.items.length} preguntas respondidas`),
-    progressBar((done / session.items.length) * 100),
-    h(
-      'div',
-      { class: 'row' },
-      h('button', { type: 'button', class: 'btn btn--primary', onclick: () => navigate('#/test') }, icon('play'), 'Continuar'),
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'btn btn--ghost',
-          onclick: async () => {
-            const ok = await confirmDialog({
-              title: 'Descartar test',
-              message: 'Se perderán las respuestas del test en curso.',
-              okLabel: 'Descartar',
-              danger: true,
-            });
-            if (ok) {
-              clearSession();
-              refresh();
-            }
-          },
-        },
-        'Descartar',
-      ),
-    ),
-  );
-}
 
 function bankCard(bank) {
   if (bank.error) {
@@ -113,7 +75,8 @@ export async function homeView() {
 
   async function draw() {
     const banks = await listBanks();
-    const session = getSession();
+    const bankOf = (session) => banks.find((bank) => bank.id === session.bankId && !bank.error);
+    const sessions = listSessions().filter(bankOf);
     const input = h('input', {
       type: 'file',
       accept: '.json,application/json',
@@ -132,12 +95,17 @@ export async function homeView() {
         'header',
         { class: 'hero' },
         h('h1', null, 'MicroExams'),
-        h('p', { class: 'muted' }, 'Practica tus preguntas de certificación de Microsoft.'),
+        h('p', { class: 'muted' }, 'Practica tus preguntas de examen desde el móvil.'),
       ),
       h(
         'main',
         { class: 'content' },
-        session ? resumeCard(session, banks, draw) : null,
+        sessions.length
+          ? [
+              h('h2', { class: 'section-title' }, sessions.length === 1 ? 'Test en curso' : `Tests en curso (${sessions.length})`),
+              h('div', { class: 'stack' }, sessions.map((session) => sessionCard(session, bankOf(session), draw))),
+            ]
+          : null,
         h('h2', { class: 'section-title' }, 'Bancos de preguntas'),
         banks.length
           ? h('div', { class: 'stack' }, banks.map(bankCard))

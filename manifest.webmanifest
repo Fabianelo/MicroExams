@@ -1,7 +1,7 @@
 {
   "name": "MicroExams",
   "short_name": "MicroExams",
-  "description": "Practica preguntas de exámenes de certificación de Microsoft.",
+  "description": "Practica preguntas de examen tipo test desde el móvil.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

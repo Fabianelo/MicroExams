@@ -112,6 +112,14 @@ def build_question(record, overlay, out):
     else:
         raise ValueError(f'tipo no admitido: "{kind}"')
 
+    # Formato de la pregunta en el examen, para poder practicar por tipos.
+    if question["type"] == "yesno" or (kind is None and len(en["options"]) <= 2):
+        question["format"] = "Sí / No"
+    elif record["kind"] == "dragdrop":
+        question["format"] = "Arrastrar y soltar"
+    elif record["kind"] == "hotspot":
+        question["format"] = "Desplegables"
+
     images = [data_uri(out / "img" / name) for name in record["images"]]
     if kind is None:
         shown, original_only = images, []
