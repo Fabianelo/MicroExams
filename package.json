@@ -1,0 +1,15 @@
+{
+  "name": "microexams",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PWA para practicar preguntas de exámenes de certificación de Microsoft.",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "start:lan": "node tools/serve.mjs --lan",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
