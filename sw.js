@@ -3,7 +3,7 @@
 // la actualiza en segundo plano, así que los cambios se ven al abrir la app
 // por segunda vez. Sube el número de versión para vaciar la caché antigua.
 
-const CACHE = 'microexams-v2';
+const CACHE = 'microexams-v3';
 
 const SHELL = [
   './',
@@ -26,13 +26,22 @@ const SHELL = [
   'exams/index.json',
 ];
 
+async function precache() {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(SHELL);
+  // Los bancos incluidos también deben funcionar sin conexión desde la primera visita.
+  try {
+    const index = await (await fetch('exams/index.json', { cache: 'no-cache' })).json();
+    const files = Array.isArray(index) ? index : (index?.exams ?? []);
+    const banks = files.filter((file) => typeof file === 'string' && /^[\w-][\w.-]*\.json$/.test(file));
+    await cache.addAll(banks.map((file) => `exams/${file}`));
+  } catch {
+    // Sin índice o sin red: los bancos se guardarán la primera vez que se abran.
+  }
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
-      .then(() => self.skipWaiting()),
-  );
+  event.waitUntil(precache().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
